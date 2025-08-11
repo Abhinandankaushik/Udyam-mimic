@@ -1,0 +1,118 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "title": "Aadhaar Verification",
+      "description": "Validate Aadhaar number and name using OTP sent to the linked mobile number.",
+      "fields": [
+        {
+          "label": "Aadhaar Number",
+          "name": "aadhaar_number",
+          "type": "text",
+          "placeholder": "Enter your 12 digit Aadhaar number",
+          "required": true,
+          "validation": {
+            "pattern": "^\\d{12}$",
+            "error_message": "Aadhaar number must be exactly 12 digits.",
+            "additional": "Must be a valid Aadhaar number linked to a mobile for OTP."
+          }
+        },
+        {
+          "label": "Name of Entrepreneur (as per Aadhaar Card)",
+          "name": "entrepreneur_name",
+          "type": "text",
+          "placeholder": "Enter name as on Aadhaar card",
+          "required": true,
+          "validation": {
+            "pattern": "^[a-zA-Z\\s]+$",
+            "error_message": "Name must contain only letters and spaces.",
+            "additional": "Must match the name associated with the Aadhaar number."
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Validate & Generate OTP",
+          "type": "button",
+          "action": "generate_otp"
+        }
+      ],
+      "dynamic_section": {
+        "trigger": "after_generate_otp",
+        "fields": [
+          {
+            "label": "Enter OTP",
+            "name": "otp",
+            "type": "text",
+            "placeholder": "Enter 6 digit OTP",
+            "required": true,
+            "validation": {
+              "pattern": "^\\d{6}$",
+              "error_message": "OTP must be exactly 6 digits."
+            }
+          }
+        ],
+        "buttons": [
+          {
+            "label": "Verify OTP",
+            "type": "button",
+            "action": "verify_otp"
+          }
+        ]
+      },
+      "ui_components": "Text inputs, button. Dynamic OTP field appears after generating OTP.",
+      "error_examples": ["Invalid Aadhaar number.", "Name does not match Aadhaar records.", "OTP expired or invalid."]
+    },
+    {
+      "step": 2,
+      "title": "PAN Verification",
+      "description": "Validate PAN number after selecting the type of organization.",
+      "fields": [
+        {
+          "label": "Type of Organisation",
+          "name": "organisation_type",
+          "type": "select",
+          "options": [
+            "Proprietorship",
+            "Hindu Undivided Family (HUF)",
+            "Partnership",
+            "Co-Operative",
+            "Private Limited Company",
+            "Public Limited Company",
+            "Self Help Group",
+            "Society",
+            "Trust",
+            "One Person Company",
+            "Limited Liability Partnership",
+            "Others"
+          ],
+          "required": true,
+          "validation": {
+            "error_message": "Please select a type of organisation."
+          }
+        },
+        {
+          "label": "PAN Number",
+          "name": "pan_number",
+          "type": "text",
+          "placeholder": "Enter your 10 character PAN number",
+          "required": true,
+          "validation": {
+            "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]{1}$",
+            "error_message": "PAN must be in the format: ABCDE1234F (5 letters, 4 digits, 1 letter).",
+            "additional": "Must be a valid PAN; system checks if already registered."
+          }
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Validate PAN",
+          "type": "button",
+          "action": "validate_pan"
+        }
+      ],
+      "ui_components": "Dropdown for organisation type, text input for PAN, button.",
+      "error_examples": ["Invalid PAN format.", "PAN already registered in Udyam.", "PAN verification failed."]
+    }
+  ]
+}

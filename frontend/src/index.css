@@ -1,0 +1,33 @@
+body {
+  font-family: Arial, sans-serif;
+}
+.form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.input-field {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+.error {
+  color: red;
+  font-size: 0.8em;
+}
+
+/* Mobile-first responsiveness */
+@media (max-width: 600px) {
+  .form-container {
+    padding: 10px;
+  }
+}
+.button {
+  background-color: blue;
+  color: white;
+  padding: 8px;
+  margin-top: 8px;
+  border: none;
+  cursor: pointer;
+}
